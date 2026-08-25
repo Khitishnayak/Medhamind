@@ -19,26 +19,23 @@ export default function Page(props: { params: Promise<{ id: string }> }) {
 
 async function ChatPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const chat = await getChatById({ id });
-
-  if (!chat) {
-    notFound();
-  }
-
   const session = await auth();
 
   if (!session) {
     redirect("/api/auth/guest");
   }
 
-  if (chat.visibility === "private") {
-    if (!session.user) {
-      return notFound();
-    }
+  const chat = await getChatById({ id });
 
-    if (session.user.id !== chat.userId) {
-      return notFound();
-    }
+  if (!chat) {
+    redirect("/");
+  }
+
+  if (
+    chat.visibility === "private" &&
+    (!session.user || session.user.id !== chat.userId)
+  ) {
+    redirect("/");
   }
 
   const messagesFromDb = await getMessagesByChatId({

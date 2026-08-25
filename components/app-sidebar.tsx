@@ -64,14 +64,17 @@ export function AppSidebar({ user }: { user: User | undefined }) {
           <SidebarMenu>
             <div className="flex flex-row items-center justify-between">
               <Link
-                className="flex flex-row items-center gap-3"
+                className="flex flex-row items-center gap-2"
                 href="/"
                 onClick={() => {
                   setOpenMobile(false);
                 }}
               >
-                <span className="cursor-pointer rounded-md px-2 font-semibold text-lg hover:bg-muted">
-                  Chatbot
+                <span className="flex items-center gap-2 rounded-md px-2 py-1 font-bold text-emerald-600 text-lg hover:bg-muted dark:text-emerald-400">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-600 text-white text-xs dark:bg-emerald-500">
+                    🧠
+                  </span>
+                  Medhamind
                 </span>
               </Link>
               <div className="flex flex-row gap-1">

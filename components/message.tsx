@@ -18,10 +18,13 @@ import {
   ToolOutput,
 } from "./elements/tool";
 import { SparklesIcon } from "./icons";
+import { BreathingPacer } from "./breathing-pacer";
+import { EmergencyHotlineCard } from "./emergency-hotline-card";
 import { MessageActions } from "./message-actions";
 import { MessageEditor } from "./message-editor";
 import { MessageReasoning } from "./message-reasoning";
 import { PreviewAttachment } from "./preview-attachment";
+import { ThoughtRecordViewer } from "./thought-record-viewer";
 import { Weather } from "./weather";
 
 const PurePreviewMessage = ({
@@ -263,6 +266,129 @@ const PurePreviewMessage = ({
               );
             }
 
+            if (type === "tool-getEmergencyHotlines") {
+              const { toolCallId, state } = part;
+
+              return (
+                <div className="w-full" key={toolCallId}>
+                  {state === "output-available" && part.output && (
+                    <EmergencyHotlineCard
+                      country={part.output.country}
+                      hotlines={part.output.hotlines}
+                      isEmergency={part.output.isEmergency ?? true}
+                    />
+                  )}
+                </div>
+              );
+            }
+
+            if (type === "tool-startGroundingExercise") {
+              const { toolCallId, state } = part;
+
+              return (
+                <div className="w-full" key={toolCallId}>
+                  {state === "output-available" && part.output && (
+                    <div className="my-3 flex w-full flex-col gap-3">
+                      {part.output.exerciseId?.startsWith("breathing") || part.output.exerciseId === "box-breathing" ? (
+                        <BreathingPacer
+                          initialMode={part.output.exerciseId === "box-breathing" ? "box" : "4-7-8"}
+                        />
+                      ) : (
+                        <div className="rounded-2xl border border-teal-500/30 bg-gradient-to-br from-teal-950/20 via-background to-emerald-950/20 p-5 shadow-lg backdrop-blur-md">
+                          <h4 className="font-bold text-foreground text-base">
+                            {part.output.title}
+                          </h4>
+                          <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
+                            {part.output.description}
+                          </p>
+                          <div className="mt-3 flex flex-col gap-2">
+                            {part.output.steps?.map((step: string, sIdx: number) => (
+                              <div className="flex items-start gap-2.5" key={step}>
+                                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-teal-500/20 font-bold text-[11px] text-teal-600 dark:text-teal-400">
+                                  {sIdx + 1}
+                                </span>
+                                <span className="text-foreground text-xs leading-relaxed">
+                                  {step}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                          {part.output.benefits && (
+                            <div className="mt-4 rounded-xl bg-muted/40 p-2.5 text-muted-foreground text-xs">
+                              💡 <strong>Benefits:</strong> {part.output.benefits}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            if (type === "tool-getCbtThoughtReframing") {
+              const { toolCallId, state } = part;
+
+              return (
+                <div className="w-full" key={toolCallId}>
+                  {state === "output-available" && part.output && (
+                    <ThoughtRecordViewer
+                      automaticThought={part.output.automaticThought}
+                      distortion={part.output.distortion}
+                      distortionExplanation={part.output.distortionExplanation}
+                      reframePrompt={part.output.reframePrompt}
+                      situation={part.output.situation}
+                    />
+                  )}
+                </div>
+              );
+            }
+
+            if (type === "tool-findMentalHealthResources") {
+              const { toolCallId, state } = part;
+
+              return (
+                <div className="w-full" key={toolCallId}>
+                  {state === "output-available" && part.output && (
+                    <div className="my-3 rounded-2xl border border-sky-500/30 bg-gradient-to-br from-sky-950/20 via-background to-blue-950/20 p-5 shadow-lg backdrop-blur-md">
+                      <div className="flex items-center gap-2 text-sky-500">
+                        <span className="font-bold text-sm tracking-wide">
+                          Mental Health Resources: {part.output.condition}
+                        </span>
+                      </div>
+                      <p className="mt-2 text-muted-foreground text-xs leading-relaxed">
+                        {part.output.overview}
+                      </p>
+
+                      {part.output.directories && part.output.directories.length > 0 && (
+                        <div className="mt-4 flex flex-col gap-2.5">
+                          <span className="font-semibold text-foreground text-xs">
+                            Verified Support & Therapy Directories:
+                          </span>
+                          {part.output.directories.map((dir: any) => (
+                            <a
+                              className="group flex flex-col rounded-xl border border-border/50 bg-background/80 p-3 transition-colors hover:border-sky-500/50 hover:bg-muted/40"
+                              href={dir.url}
+                              key={dir.name}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <span className="font-semibold text-sky-600 text-xs group-hover:underline dark:text-sky-400">
+                                {dir.name} ↗
+                              </span>
+                              <span className="mt-0.5 text-muted-foreground text-[11px]">
+                                {dir.description}
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
             return null;
           })}
 
@@ -301,7 +427,7 @@ export const PreviewMessage = memo(
       return false;
     }
 
-    return false;
+    return true;
   }
 );
 

@@ -9,7 +9,10 @@ config({
 
 const runMigrate = async () => {
   if (!process.env.POSTGRES_URL) {
-    throw new Error("POSTGRES_URL is not defined");
+    console.log(
+      "ℹ️ POSTGRES_URL not set - skipping DB migrations for in-memory mode."
+    );
+    process.exit(0);
   }
 
   const connection = postgres(process.env.POSTGRES_URL, { max: 1 });

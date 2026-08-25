@@ -100,11 +100,10 @@ function PureMessages({
 }
 
 export const Messages = memo(PureMessages, (prevProps, nextProps) => {
-  if (prevProps.isArtifactVisible && nextProps.isArtifactVisible) {
-    return true;
-  }
-
   if (prevProps.status !== nextProps.status) {
+    return false;
+  }
+  if (prevProps.isArtifactVisible !== nextProps.isArtifactVisible) {
     return false;
   }
   if (prevProps.selectedModelId !== nextProps.selectedModelId) {
@@ -120,5 +119,5 @@ export const Messages = memo(PureMessages, (prevProps, nextProps) => {
     return false;
   }
 
-  return false;
+  return true;
 });

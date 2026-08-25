@@ -9,13 +9,13 @@ export type ChatModel = {
 export const chatModels: ChatModel[] = [
   {
     id: "chat-model",
-    name: "Grok Vision",
-    description: "Advanced multimodal model with vision and text capabilities",
+    name: "Medhamind Compassion",
+    description: "Fast, empathetic conversational counseling, emotional validation & grounding support",
   },
   {
     id: "chat-model-reasoning",
-    name: "Grok Reasoning",
+    name: "Medhamind Deep Reflection",
     description:
-      "Uses advanced chain-of-thought reasoning for complex problems",
+      "Deep chain-of-thought analysis for complex emotional dilemmas, CBT restructuring & personalized safety plans",
   },
 ];

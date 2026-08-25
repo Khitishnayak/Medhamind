@@ -15,10 +15,10 @@ type SuggestedActionsProps = {
 
 function PureSuggestedActions({ chatId, sendMessage }: SuggestedActionsProps) {
   const suggestedActions = [
-    "What are the advantages of using Next.js?",
-    "Write code to demonstrate Dijkstra's algorithm",
-    "Help me write an essay about Silicon Valley",
-    "What is the weather in San Francisco?",
+    "I'm feeling immense exam & placement anxiety, how do I stop overthinking?",
+    "Help me challenge self-critical thoughts using CBT reframing",
+    "Guide me through a calming 3-minute Pranayama breathing session",
+    "Show me 24/7 free mental health helplines in India (Tele-MANAS & KIRAN)",
   ];
 
   return (
@@ -35,7 +35,7 @@ function PureSuggestedActions({ chatId, sendMessage }: SuggestedActionsProps) {
           transition={{ delay: 0.05 * index }}
         >
           <Suggestion
-            className="h-auto w-full whitespace-normal p-3 text-left"
+            className="h-auto w-full whitespace-normal border-emerald-500/20 bg-background/60 p-3.5 text-left text-xs transition-all hover:border-emerald-500/40 hover:bg-emerald-500/5 sm:text-sm"
             onClick={(suggestion) => {
               window.history.pushState({}, "", `/chat/${chatId}`);
               sendMessage({

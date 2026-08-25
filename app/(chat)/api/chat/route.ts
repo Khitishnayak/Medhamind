@@ -23,8 +23,12 @@ import type { ChatModel } from "@/lib/ai/models";
 import { type RequestHints, systemPrompt } from "@/lib/ai/prompts";
 import { myProvider } from "@/lib/ai/providers";
 import { createDocument } from "@/lib/ai/tools/create-document";
+import { findMentalHealthResources } from "@/lib/ai/tools/find-mental-health-resources";
+import { getCbtThoughtReframing } from "@/lib/ai/tools/get-cbt-reframing";
+import { getEmergencyHotlines } from "@/lib/ai/tools/get-emergency-hotlines";
 import { getWeather } from "@/lib/ai/tools/get-weather";
 import { requestSuggestions } from "@/lib/ai/tools/request-suggestions";
+import { startGroundingExercise } from "@/lib/ai/tools/start-grounding-exercise";
 import { updateDocument } from "@/lib/ai/tools/update-document";
 import { isProductionEnvironment } from "@/lib/constants";
 import {
@@ -117,7 +121,7 @@ export async function POST(request: Request) {
     const userType: UserType = session.user.type;
 
     const messageCount = await getMessageCountByUserId({
-      id: session.user.id,
+      userId: session.user.id,
       differenceInHours: 24,
     });
 
@@ -186,9 +190,17 @@ export async function POST(request: Request) {
           stopWhen: stepCountIs(5),
           experimental_activeTools:
             selectedChatModel === "chat-model-reasoning"
-              ? []
+              ? [
+                  "getEmergencyHotlines",
+                  "startGroundingExercise",
+                  "getCbtThoughtReframing",
+                ]
               : [
                   "getWeather",
+                  "getEmergencyHotlines",
+                  "startGroundingExercise",
+                  "getCbtThoughtReframing",
+                  "findMentalHealthResources",
                   "createDocument",
                   "updateDocument",
                   "requestSuggestions",
@@ -196,6 +208,10 @@ export async function POST(request: Request) {
           experimental_transform: smoothStream({ chunking: "word" }),
           tools: {
             getWeather,
+            getEmergencyHotlines,
+            startGroundingExercise,
+            getCbtThoughtReframing,
+            findMentalHealthResources,
             createDocument: createDocument({ session, dataStream }),
             updateDocument: updateDocument({ session, dataStream }),
             requestSuggestions: requestSuggestions({

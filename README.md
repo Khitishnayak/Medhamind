@@ -1,71 +1,71 @@
-<a href="https://chat.vercel.ai/">
-  <img alt="Next.js 14 and App Router-ready AI chatbot." src="app/(chat)/opengraph-image.png">
-  <h1 align="center">Chat SDK</h1>
-</a>
+# Medhamind 🧠 — AI-Powered Mental Health Support System
 
-<p align="center">
-    Chat SDK is a free, open-source template built with Next.js and the AI SDK that helps you quickly build powerful chatbot applications.
-</p>
+**Medhamind** is a compassionate, evidence-based AI companion designed to provide **preliminary counseling, mental health psychoeducation, CBT thought reframing, guided somatic grounding, and emergency crisis intervention**.
 
-<p align="center">
-  <a href="https://chat-sdk.dev"><strong>Read Docs</strong></a> ·
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#model-providers"><strong>Model Providers</strong></a> ·
-  <a href="#deploy-your-own"><strong>Deploy Your Own</strong></a> ·
-  <a href="#running-locally"><strong>Running locally</strong></a>
-</p>
-<br/>
+---
 
-## Features
+## 🌟 Key Features
 
-- [Next.js](https://nextjs.org) App Router
-  - Advanced routing for seamless navigation and performance
-  - React Server Components (RSCs) and Server Actions for server-side rendering and increased performance
-- [AI SDK](https://ai-sdk.dev/docs/introduction)
-  - Unified API for generating text, structured objects, and tool calls with LLMs
-  - Hooks for building dynamic chat and generative user interfaces
-  - Supports xAI (default), OpenAI, Fireworks, and other model providers
-- [shadcn/ui](https://ui.shadcn.com)
-  - Styling with [Tailwind CSS](https://tailwindcss.com)
-  - Component primitives from [Radix UI](https://radix-ui.com) for accessibility and flexibility
-- Data Persistence
-  - [Neon Serverless Postgres](https://vercel.com/marketplace/neon) for saving chat history and user data
-  - [Vercel Blob](https://vercel.com/storage/blob) for efficient file storage
-- [Auth.js](https://authjs.dev)
-  - Simple and secure authentication
+### 1. 🛡️ Clinical Safety & Emergency Crisis Intervention
+- **Automated Crisis Detection:** Recognizes acute distress, self-harm, or suicidal ideation and immediately presents direct crisis lifelines.
+- **Global 24/7 Hotlines Directory:** 
+  - **United States:** 988 Suicide & Crisis Lifeline, Crisis Text Line (Text HOME to 741741), The Trevor Project.
+  - **India:** Tele-MANAS (14416), KIRAN (1800-599-0019), Vandrevala Foundation.
+  - **United Kingdom:** NHS 111 / 999, Samaritans (116 123), Shout (85258).
+  - **Canada:** 988 Suicide Crisis Helpline.
+  - **Australia:** Lifeline (13 11 14), Beyond Blue.
+  - **International:** Befrienders Worldwide, IASP Directory.
+- **One-Click Emergency Call & Text:** Direct links for immediate phone connection.
 
-## Model Providers
+### 2. 🧠 Evidence-Based Preliminary Counseling
+- **Cognitive Behavioral Therapy (CBT):** Identifies cognitive distortions (Catastrophizing, All-or-Nothing thinking, Mind Reading, Emotional Reasoning) and guides structured cognitive restructuring.
+- **Dialectical Behavior Therapy (DBT):** Distress tolerance skills (TIPP, STOP) for breaking panic spirals.
+- **Acceptance & Commitment Therapy (ACT):** Emotional validation, psychological flexibility, and values-oriented coping.
 
-This template uses the [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) to access multiple AI models through a unified interface. The default configuration includes [xAI](https://x.ai) models (`grok-2-vision-1212`, `grok-3-mini`) routed through the gateway.
+### 3. 🌬️ 3D Somatic Grounding & Relaxation Orb
+- **Interactive Visual Breathing Pacer:** Real-time guided breathing animation supporting:
+  - **4-7-8 Relaxing Breath** (for acute anxiety and sleep induction).
+  - **Box Breathing (4-4-4-4)** (for nervous system stabilization).
+  - **5-4-3-2-1 Sensory Grounding** (for panic attacks and dissociation).
 
-### AI Gateway Authentication
+### 4. 📝 Interactive Wellness Artifacts
+- **CBT Thought Records & Restructuring Cards:** Live interactive cards logging triggers, automatic thoughts, and reframed perspectives.
+- **Stanley-Brown Safety Plans:** Step-by-step personalized crisis stabilization plans.
+- **Mood & Habit Trackers:** Exportable CSVs and structured reflection notes.
 
-**For Vercel deployments**: Authentication is handled automatically via OIDC tokens.
+---
 
-**For non-Vercel deployments**: You need to provide an AI Gateway API key by setting the `AI_GATEWAY_API_KEY` environment variable in your `.env.local` file.
+## 🛠️ Architecture & Tech Stack
 
-With the [AI SDK](https://ai-sdk.dev/docs/introduction), you can also switch to direct LLM providers like [OpenAI](https://openai.com), [Anthropic](https://anthropic.com), [Cohere](https://cohere.com/), and [many more](https://ai-sdk.dev/providers/ai-sdk-providers) with just a few lines of code.
+- **Framework:** Next.js 16 App Router + React 19 RC
+- **Styling & UI:** Tailwind CSS v4, Radix UI primitives, Framer Motion
+- **AI Streaming:** Vercel AI SDK 5.0 (`streamText`, `streamObject`), TokenLens usage attribution
+- **RAG & Knowledge Base:** Comprehensive in-memory semantic mental health directory (`lib/ai/knowledge-base.ts`)
+- **Database:** PostgreSQL (Neon / serverless Postgres) + Drizzle ORM
+- **Authentication:** Auth.js v5 with bcrypt password hashing + zero-friction guest sessions
+- **Storage:** Vercel Blob for multimodal attachment processing
 
-## Deploy Your Own
+---
 
-You can deploy your own version of the Next.js AI Chatbot to Vercel with one click:
+## 🚀 Running Locally
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/templates/next.js/nextjs-ai-chatbot)
-
-## Running locally
-
-You will need to use the environment variables [defined in `.env.example`](.env.example) to run Next.js AI Chatbot. It's recommended you use [Vercel Environment Variables](https://vercel.com/docs/projects/environment-variables) for this, but a `.env` file is all that is necessary.
-
-> Note: You should not commit your `.env` file or it will expose secrets that will allow others to control access to your various AI and authentication provider accounts.
-
-1. Install Vercel CLI: `npm i -g vercel`
-2. Link local instance with Vercel and GitHub accounts (creates `.vercel` directory): `vercel link`
-3. Download your environment variables: `vercel env pull`
-
+1. Clone and install dependencies:
 ```bash
 pnpm install
-pnpm db:migrate # Setup database or apply latest database changes
+```
+
+2. Configure environment variables in `.env.local`:
+```env
+AUTH_SECRET=your_auth_secret_here
+AI_GATEWAY_API_KEY=your_ai_gateway_or_provider_key
+POSTGRES_URL=your_postgres_database_url
+BLOB_READ_WRITE_TOKEN=your_blob_token
+```
+
+3. Run migrations and start the development server:
+```bash
+pnpm db:migrate
 pnpm dev
 ```
 
-Your app template should now be running on [localhost:3000](http://localhost:3000).
+Visit [http://localhost:3000](http://localhost:3000) to start your session.
