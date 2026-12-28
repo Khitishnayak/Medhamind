@@ -21,7 +21,7 @@ const createMentalHealthMockModel = (): LanguageModel => {
       ],
       warnings: [],
     }),
-    doStream: async ({ prompt }: { prompt?: any }) => {
+    doStream: ({ prompt }: { prompt?: any }) => {
       // Find user message in prompt
       let lastUserText = "";
       if (Array.isArray(prompt)) {
@@ -32,7 +32,9 @@ const createMentalHealthMockModel = (): LanguageModel => {
               lastUserText = p.content;
             } else if (Array.isArray(p.content)) {
               for (const part of p.content) {
-                if (part.type === "text") lastUserText += ` ${part.text}`;
+                if (part.type === "text") {
+                  lastUserText += ` ${part.text}`;
+                }
               }
             }
             break;
@@ -82,7 +84,7 @@ const createMentalHealthMockModel = (): LanguageModel => {
         ];
       }
 
-      return {
+      return Promise.resolve({
         stream: new ReadableStream({
           start(controller) {
             let index = 0;
@@ -102,7 +104,7 @@ const createMentalHealthMockModel = (): LanguageModel => {
           },
         }),
         rawCall: { rawPrompt: null, rawSettings: {} },
-      };
+      });
     },
   } as unknown as LanguageModel;
 };

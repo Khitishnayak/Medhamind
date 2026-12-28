@@ -10,7 +10,8 @@ export const chatModels: ChatModel[] = [
   {
     id: "chat-model",
     name: "Medhamind Compassion",
-    description: "Fast, empathetic conversational counseling, emotional validation & grounding support",
+    description:
+      "Fast, empathetic conversational counseling, emotional validation & grounding support",
   },
   {
     id: "chat-model-reasoning",

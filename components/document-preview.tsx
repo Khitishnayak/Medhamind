@@ -82,9 +82,7 @@ export function DocumentPreview({
 
   if (isDocumentsFetching) {
     return (
-      <LoadingSkeleton
-        artifactKind={result?.kind ?? args?.kind ?? "text"}
-      />
+      <LoadingSkeleton artifactKind={result?.kind ?? args?.kind ?? "text"} />
     );
   }
 

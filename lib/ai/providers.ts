@@ -17,7 +17,7 @@ function getLanguageModels(): Record<string, any> {
   const openaiKey = process.env.OPENAI_API_KEY;
 
   // 1. Google Gemini (Google AI Studio - valid key starts with AIza)
-  if (geminiKey && geminiKey.startsWith("AIza")) {
+  if (geminiKey?.startsWith("AIza")) {
     try {
       const google = createGoogleGenerativeAI({ apiKey: geminiKey });
       return {
@@ -32,7 +32,7 @@ function getLanguageModels(): Record<string, any> {
   }
 
   // 2. Groq (Free fast Llama 3.3)
-  if (groqKey && groqKey.startsWith("gsk_")) {
+  if (groqKey?.startsWith("gsk_")) {
     try {
       const groq = createGroq({ apiKey: groqKey });
       return {
@@ -47,7 +47,7 @@ function getLanguageModels(): Record<string, any> {
   }
 
   // 3. OpenAI
-  if (openaiKey && openaiKey.startsWith("sk-")) {
+  if (openaiKey?.startsWith("sk-")) {
     try {
       const openai = createOpenAI({ apiKey: openaiKey });
       return {

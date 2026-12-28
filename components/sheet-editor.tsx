@@ -24,7 +24,9 @@ const PureSpreadsheetEditor = ({ content, saveContent }: SheetEditorProps) => {
 
   const parseData = useMemo(() => {
     if (!content) {
-      return Array.from({ length: MIN_ROWS }, () => Array(MIN_COLS).fill(""));
+      return Array.from({ length: MIN_ROWS }, () =>
+        new Array(MIN_COLS).fill("")
+      );
     }
     const result = parse<string[]>(content, { skipEmptyLines: true });
 
@@ -37,7 +39,7 @@ const PureSpreadsheetEditor = ({ content, saveContent }: SheetEditorProps) => {
     });
 
     while (paddedData.length < MIN_ROWS) {
-      paddedData.push(Array(MIN_COLS).fill(""));
+      paddedData.push(new Array(MIN_COLS).fill(""));
     }
 
     return paddedData;

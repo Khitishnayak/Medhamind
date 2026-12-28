@@ -16,7 +16,6 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import type { ArtifactKind } from "@/components/artifact";
 import type { VisibilityType } from "@/components/visibility-selector";
-import { ChatSDKError } from "../errors";
 import type { AppUsage } from "../usage";
 import { generateUUID } from "../utils";
 import {
@@ -44,14 +43,12 @@ const memVotes = new Map<string, any[]>();
 const memStreams = new Map<string, string>();
 const memSuggestions = new Map<string, Suggestion[]>();
 
-const hasPostgres = Boolean(
-  process.env.POSTGRES_URL && process.env.POSTGRES_URL.trim() !== ""
-);
+const postgresUrl = process.env.POSTGRES_URL?.trim();
 
 let db: any = null;
-if (hasPostgres) {
+if (postgresUrl) {
   try {
-    const client = postgres(process.env.POSTGRES_URL!);
+    const client = postgres(postgresUrl);
     db = drizzle(client);
   } catch (_e) {
     db = null;
@@ -284,7 +281,9 @@ export async function getChatById({ id }: { id: string }) {
         .select()
         .from(chat)
         .where(eq(chat.id, id));
-      if (selectedChat) return selectedChat;
+      if (selectedChat) {
+        return selectedChat;
+      }
     } catch (_error) {
       // Fall back
     }
@@ -392,7 +391,9 @@ export async function getMessageById({ id }: { id: string }) {
 
   for (const list of memMessages.values()) {
     const found = list.find((m) => m.id === id);
-    if (found) return [found];
+    if (found) {
+      return [found];
+    }
   }
   return [];
 }
@@ -443,7 +444,9 @@ export async function updateChatVisibilityById({
   }
 
   const c = memChats.get(chatId);
-  if (c) c.visibility = visibility;
+  if (c) {
+    c.visibility = visibility;
+  }
   return c;
 }
 
@@ -463,7 +466,9 @@ export async function updateChatTitleById({
   }
 
   const c = memChats.get(chatId);
-  if (c) c.title = title;
+  if (c) {
+    c.title = title;
+  }
   return c;
 }
 
@@ -486,7 +491,9 @@ export async function updateChatLastContextById({
   }
 
   const c = memChats.get(chatId);
-  if (c) c.lastContext = context;
+  if (c) {
+    c.lastContext = context;
+  }
   return c;
 }
 

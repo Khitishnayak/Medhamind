@@ -1,10 +1,9 @@
 "use client";
 
-import { AlertTriangle, Globe, HeartHandshake, PhoneCall, ShieldAlert, X } from "lucide-react";
-import React, { useState } from "react";
-import { GLOBAL_CRISIS_HOTLINES, type EmergencyHotline } from "@/lib/ai/knowledge-base";
+import { ShieldAlert } from "lucide-react";
+import { useState } from "react";
+import { GLOBAL_CRISIS_HOTLINES } from "@/lib/ai/knowledge-base";
 import { EmergencyHotlineCard } from "./emergency-hotline-card";
-import { Button } from "./ui/button";
 import {
   Dialog,
   DialogContent,
@@ -13,15 +12,22 @@ import {
   DialogTitle,
 } from "./ui/dialog";
 
-interface CrisisModalProps {
+type CrisisModalProps = {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-}
+};
 
 export function CrisisModal({ isOpen, onOpenChange }: CrisisModalProps) {
   const [selectedCountry, setSelectedCountry] = useState<string>("All");
 
-  const countries = ["All", "United States", "India", "United Kingdom", "Canada", "Australia"];
+  const countries = [
+    "All",
+    "United States",
+    "India",
+    "United Kingdom",
+    "Canada",
+    "Australia",
+  ];
 
   const filteredHotlines =
     selectedCountry === "All"
@@ -37,18 +43,22 @@ export function CrisisModal({ isOpen, onOpenChange }: CrisisModalProps) {
               <ShieldAlert className="size-6 animate-pulse" />
             </div>
             <div>
-              <DialogTitle className="font-bold text-xl text-rose-500">
+              <DialogTitle className="font-bold text-rose-500 text-xl">
                 Immediate Crisis & Emergency Support
               </DialogTitle>
               <DialogDescription className="mt-1 text-muted-foreground text-xs sm:text-sm">
-                If you are feeling overwhelmed, hopeless, or having thoughts of self-harm, please connect with a compassionate counselor right now.
+                If you are feeling overwhelmed, hopeless, or having thoughts of
+                self-harm, please connect with a compassionate counselor right
+                now.
               </DialogDescription>
             </div>
           </div>
 
           {/* Quick Country Selector */}
           <div className="mt-4 flex flex-wrap items-center gap-1.5 pt-2">
-            <span className="mr-1 font-medium text-muted-foreground text-xs">Filter country:</span>
+            <span className="mr-1 font-medium text-muted-foreground text-xs">
+              Filter country:
+            </span>
             {countries.map((country) => (
               <button
                 className={`rounded-lg px-2.5 py-1 font-medium text-xs transition-all ${
@@ -78,4 +88,3 @@ export function CrisisModal({ isOpen, onOpenChange }: CrisisModalProps) {
     </Dialog>
   );
 }
-

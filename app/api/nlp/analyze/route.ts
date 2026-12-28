@@ -1,5 +1,4 @@
 import { spawn } from "node:child_process";
-import path from "node:path";
 import { type NextRequest, NextResponse } from "next/server";
 
 function runPythonAnalysis(text: string): Promise<any> {
@@ -40,7 +39,7 @@ print(json.dumps({"success": True, "data": result}))
       try {
         const parsed = JSON.parse(output.trim());
         resolve(parsed);
-      } catch (err) {
+      } catch (_err) {
         reject(new Error(`Failed to parse Python output: ${output}`));
       }
     });

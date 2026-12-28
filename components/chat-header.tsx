@@ -1,6 +1,6 @@
 "use client";
 
-import { ShieldAlert, Wind } from "lucide-react";
+import { ShieldAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { memo, useState } from "react";
 import { useWindowSize } from "usehooks-ts";
@@ -27,7 +27,7 @@ function PureChatHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-border/40 bg-background/80 px-2 py-1.5 backdrop-blur-md md:px-3">
+      <header className="sticky top-0 z-10 flex items-center gap-2 border-border/40 border-b bg-background/80 px-2 py-1.5 backdrop-blur-md md:px-3">
         <SidebarToggle />
 
         {(!open || windowWidth < 768) && (
