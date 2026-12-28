@@ -18,9 +18,11 @@ export const startGroundingExercise = tool({
     userContext: z
       .string()
       .optional()
-      .describe("Optional note on what the user is currently feeling or experiencing"),
+      .describe(
+        "Optional note on what the user is currently feeling or experiencing"
+      ),
   }),
-  execute: async ({ exerciseType, userContext }) => {
+  execute: ({ exerciseType, userContext }) => {
     const exercise =
       GROUNDING_EXERCISES.find((e) => e.id === exerciseType) ??
       GROUNDING_EXERCISES[0];
@@ -33,8 +35,8 @@ export const startGroundingExercise = tool({
       description: exercise.description,
       steps: exercise.steps,
       benefits: exercise.benefits,
-      userContext: userContext ?? "Anxiety reduction & nervous system regulation",
+      userContext:
+        userContext ?? "Anxiety reduction & nervous system regulation",
     };
   },
 });
-

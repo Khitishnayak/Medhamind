@@ -1,6 +1,9 @@
 import { tool } from "ai";
 import { z } from "zod";
-import { GLOBAL_CRISIS_HOTLINES, queryMentalHealthKnowledge } from "../knowledge-base";
+import {
+  GLOBAL_CRISIS_HOTLINES,
+  queryMentalHealthKnowledge,
+} from "../knowledge-base";
 
 export const getEmergencyHotlines = tool({
   description:
@@ -9,13 +12,17 @@ export const getEmergencyHotlines = tool({
     country: z
       .string()
       .optional()
-      .describe("Country or region name, e.g., 'United States', 'India', 'United Kingdom', 'Canada', 'Australia'"),
+      .describe(
+        "Country or region name, e.g., 'United States', 'India', 'United Kingdom', 'Canada', 'Australia'"
+      ),
     isEmergency: z
       .boolean()
       .optional()
-      .describe("Set to true if user is expressing acute distress or self-harm ideation"),
+      .describe(
+        "Set to true if user is expressing acute distress or self-harm ideation"
+      ),
   }),
-  execute: async ({ country, isEmergency = false }) => {
+  execute: ({ country, isEmergency = false }) => {
     let hotlines = GLOBAL_CRISIS_HOTLINES;
 
     if (country) {
@@ -34,4 +41,3 @@ export const getEmergencyHotlines = tool({
     };
   },
 });
-

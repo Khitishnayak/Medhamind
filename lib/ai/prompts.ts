@@ -91,7 +91,7 @@ You are a spreadsheet creation assistant. Create a spreadsheet in csv format (e.
 
 export const updateDocumentPrompt = (
   currentContent: string | null,
-  type: ArtifactKind
+  _type: ArtifactKind
 ) => {
   return `Improve and update the following wellness document / record based on the user's feedback:
 

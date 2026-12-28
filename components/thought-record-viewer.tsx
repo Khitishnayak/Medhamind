@@ -1,15 +1,14 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, BrainCircuit, CheckCircle2, HelpCircle, Sparkles } from "lucide-react";
-import React from "react";
+import { AlertTriangle, BrainCircuit, Sparkles } from "lucide-react";
 
-interface ThoughtRecordViewerProps {
+type ThoughtRecordViewerProps = {
   situation: string;
   automaticThought: string;
   distortion: string;
   distortionExplanation: string;
   reframePrompt: string;
-}
+};
 
 export function ThoughtRecordViewer({
   situation,
@@ -21,7 +20,7 @@ export function ThoughtRecordViewer({
   return (
     <div className="my-3 w-full max-w-2xl overflow-hidden rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-indigo-950/20 via-background to-purple-950/20 p-5 shadow-xl backdrop-blur-md">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-border/40 pb-3">
+      <div className="flex items-center justify-between border-border/40 border-b pb-3">
         <div className="flex items-center gap-2 text-indigo-500">
           <BrainCircuit className="size-5" />
           <span className="font-bold text-sm tracking-wide">
@@ -47,7 +46,7 @@ export function ThoughtRecordViewer({
 
         {/* Automatic Negative Thought */}
         <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-3.5">
-          <div className="flex items-center gap-1.5 text-rose-500 font-semibold text-xs uppercase">
+          <div className="flex items-center gap-1.5 font-semibold text-rose-500 text-xs uppercase">
             <AlertTriangle className="size-3.5" />
             Automatic Distressing Thought:
           </div>
@@ -75,7 +74,7 @@ export function ThoughtRecordViewer({
 
         {/* Cognitive Reframing Prompt & Balanced Alternative */}
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
-          <div className="flex items-center gap-1.5 text-emerald-600 font-semibold text-xs uppercase dark:text-emerald-400">
+          <div className="flex items-center gap-1.5 font-semibold text-emerald-600 text-xs uppercase dark:text-emerald-400">
             <Sparkles className="size-3.5" />
             Balanced Reframing Perspective:
           </div>
@@ -87,4 +86,3 @@ export function ThoughtRecordViewer({
     </div>
   );
 }
-

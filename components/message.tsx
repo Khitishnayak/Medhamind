@@ -5,6 +5,7 @@ import { memo, useState } from "react";
 import type { Vote } from "@/lib/db/schema";
 import type { ChatMessage } from "@/lib/types";
 import { cn, sanitizeText } from "@/lib/utils";
+import { BreathingPacer } from "./breathing-pacer";
 import { useDataStream } from "./data-stream-provider";
 import { DocumentToolResult } from "./document";
 import { DocumentPreview } from "./document-preview";
@@ -17,9 +18,8 @@ import {
   ToolInput,
   ToolOutput,
 } from "./elements/tool";
-import { SparklesIcon } from "./icons";
-import { BreathingPacer } from "./breathing-pacer";
 import { EmergencyHotlineCard } from "./emergency-hotline-card";
+import { SparklesIcon } from "./icons";
 import { MessageActions } from "./message-actions";
 import { MessageEditor } from "./message-editor";
 import { MessageReasoning } from "./message-reasoning";
@@ -289,33 +289,44 @@ const PurePreviewMessage = ({
                 <div className="w-full" key={toolCallId}>
                   {state === "output-available" && part.output && (
                     <div className="my-3 flex w-full flex-col gap-3">
-                      {part.output.exerciseId?.startsWith("breathing") || part.output.exerciseId === "box-breathing" ? (
+                      {part.output.exerciseId?.startsWith("breathing") ||
+                      part.output.exerciseId === "box-breathing" ? (
                         <BreathingPacer
-                          initialMode={part.output.exerciseId === "box-breathing" ? "box" : "4-7-8"}
+                          initialMode={
+                            part.output.exerciseId === "box-breathing"
+                              ? "box"
+                              : "4-7-8"
+                          }
                         />
                       ) : (
                         <div className="rounded-2xl border border-teal-500/30 bg-gradient-to-br from-teal-950/20 via-background to-emerald-950/20 p-5 shadow-lg backdrop-blur-md">
-                          <h4 className="font-bold text-foreground text-base">
+                          <h4 className="font-bold text-base text-foreground">
                             {part.output.title}
                           </h4>
                           <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
                             {part.output.description}
                           </p>
                           <div className="mt-3 flex flex-col gap-2">
-                            {part.output.steps?.map((step: string, sIdx: number) => (
-                              <div className="flex items-start gap-2.5" key={step}>
-                                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-teal-500/20 font-bold text-[11px] text-teal-600 dark:text-teal-400">
-                                  {sIdx + 1}
-                                </span>
-                                <span className="text-foreground text-xs leading-relaxed">
-                                  {step}
-                                </span>
-                              </div>
-                            ))}
+                            {part.output.steps?.map(
+                              (step: string, sIdx: number) => (
+                                <div
+                                  className="flex items-start gap-2.5"
+                                  key={step}
+                                >
+                                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-teal-500/20 font-bold text-[11px] text-teal-600 dark:text-teal-400">
+                                    {sIdx + 1}
+                                  </span>
+                                  <span className="text-foreground text-xs leading-relaxed">
+                                    {step}
+                                  </span>
+                                </div>
+                              )
+                            )}
                           </div>
                           {part.output.benefits && (
                             <div className="mt-4 rounded-xl bg-muted/40 p-2.5 text-muted-foreground text-xs">
-                              💡 <strong>Benefits:</strong> {part.output.benefits}
+                              💡 <strong>Benefits:</strong>{" "}
+                              {part.output.benefits}
                             </div>
                           )}
                         </div>
@@ -360,29 +371,30 @@ const PurePreviewMessage = ({
                         {part.output.overview}
                       </p>
 
-                      {part.output.directories && part.output.directories.length > 0 && (
-                        <div className="mt-4 flex flex-col gap-2.5">
-                          <span className="font-semibold text-foreground text-xs">
-                            Verified Support & Therapy Directories:
-                          </span>
-                          {part.output.directories.map((dir: any) => (
-                            <a
-                              className="group flex flex-col rounded-xl border border-border/50 bg-background/80 p-3 transition-colors hover:border-sky-500/50 hover:bg-muted/40"
-                              href={dir.url}
-                              key={dir.name}
-                              rel="noopener noreferrer"
-                              target="_blank"
-                            >
-                              <span className="font-semibold text-sky-600 text-xs group-hover:underline dark:text-sky-400">
-                                {dir.name} ↗
-                              </span>
-                              <span className="mt-0.5 text-muted-foreground text-[11px]">
-                                {dir.description}
-                              </span>
-                            </a>
-                          ))}
-                        </div>
-                      )}
+                      {part.output.directories &&
+                        part.output.directories.length > 0 && (
+                          <div className="mt-4 flex flex-col gap-2.5">
+                            <span className="font-semibold text-foreground text-xs">
+                              Verified Support & Therapy Directories:
+                            </span>
+                            {part.output.directories.map((dir: any) => (
+                              <a
+                                className="group flex flex-col rounded-xl border border-border/50 bg-background/80 p-3 transition-colors hover:border-sky-500/50 hover:bg-muted/40"
+                                href={dir.url}
+                                key={dir.name}
+                                rel="noopener noreferrer"
+                                target="_blank"
+                              >
+                                <span className="font-semibold text-sky-600 text-xs group-hover:underline dark:text-sky-400">
+                                  {dir.name} ↗
+                                </span>
+                                <span className="mt-0.5 text-[11px] text-muted-foreground">
+                                  {dir.description}
+                                </span>
+                              </a>
+                            ))}
+                          </div>
+                        )}
                     </div>
                   )}
                 </div>

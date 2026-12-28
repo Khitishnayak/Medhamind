@@ -2,16 +2,16 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "./ui/button";
 
 export type BreathingMode = "4-7-8" | "box" | "pranayama" | "calm";
 
-interface BreathingPacerProps {
+type BreathingPacerProps = {
   initialMode?: BreathingMode;
   onComplete?: () => void;
   className?: string;
-}
+};
 
 export function BreathingPacer({
   initialMode = "4-7-8",
@@ -87,7 +87,6 @@ export function BreathingPacer({
             { name: "Rest" as const, duration: 4, label: "Hold empty lungs" },
           ],
         };
-      case "calm":
       default:
         return {
           name: "Deep Calm (5-5)",
@@ -112,7 +111,9 @@ export function BreathingPacer({
 
   // Timer loop
   useEffect(() => {
-    if (!isActive) return;
+    if (!isActive) {
+      return;
+    }
 
     const currentPhase = modeConfig.phases[currentPhaseIndex];
     setPhase(currentPhase.name);

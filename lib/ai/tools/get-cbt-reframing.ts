@@ -8,7 +8,9 @@ export const getCbtThoughtReframing = tool({
   inputSchema: z.object({
     automaticThought: z
       .string()
-      .describe("The distressing automatic negative thought expressed by the user"),
+      .describe(
+        "The distressing automatic negative thought expressed by the user"
+      ),
     situation: z
       .string()
       .optional()
@@ -18,7 +20,7 @@ export const getCbtThoughtReframing = tool({
       .optional()
       .describe("Name of the cognitive distortion, if detected"),
   }),
-  execute: async ({ automaticThought, situation, identifiedDistortion }) => {
+  execute: ({ automaticThought, situation, identifiedDistortion }) => {
     let matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) =>
       identifiedDistortion
         ? d.name.toLowerCase().includes(identifiedDistortion.toLowerCase())
@@ -29,13 +31,31 @@ export const getCbtThoughtReframing = tool({
       // Find closest distortion by keyword analysis in thought
       const lowerThought = automaticThought.toLowerCase();
       if (lowerThought.includes("always") || lowerThought.includes("never")) {
-        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) => d.name.includes("Overgeneralization"));
-      } else if (lowerThought.includes("worst") || lowerThought.includes("ruined") || lowerThought.includes("disaster")) {
-        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) => d.name.includes("Catastrophizing"));
-      } else if (lowerThought.includes("should") || lowerThought.includes("must")) {
-        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) => d.name.includes("Should"));
-      } else if (lowerThought.includes("they think") || lowerThought.includes("hates me")) {
-        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) => d.name.includes("Mind Reading"));
+        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) =>
+          d.name.includes("Overgeneralization")
+        );
+      } else if (
+        lowerThought.includes("worst") ||
+        lowerThought.includes("ruined") ||
+        lowerThought.includes("disaster")
+      ) {
+        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) =>
+          d.name.includes("Catastrophizing")
+        );
+      } else if (
+        lowerThought.includes("should") ||
+        lowerThought.includes("must")
+      ) {
+        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) =>
+          d.name.includes("Should")
+        );
+      } else if (
+        lowerThought.includes("they think") ||
+        lowerThought.includes("hates me")
+      ) {
+        matchedDistortion = CBT_COGNITIVE_DISTORTIONS.find((d) =>
+          d.name.includes("Mind Reading")
+        );
       } else {
         matchedDistortion = CBT_COGNITIVE_DISTORTIONS[0];
       }
@@ -46,7 +66,9 @@ export const getCbtThoughtReframing = tool({
       automaticThought,
       distortion: matchedDistortion?.name ?? "Catastrophizing",
       distortionExplanation: matchedDistortion?.description ?? "",
-      reframePrompt: matchedDistortion?.reframePrompt ?? "What is a more balanced and compassionate perspective?",
+      reframePrompt:
+        matchedDistortion?.reframePrompt ??
+        "What is a more balanced and compassionate perspective?",
       distortionsList: CBT_COGNITIVE_DISTORTIONS.map((d) => ({
         name: d.name,
         description: d.description,
@@ -54,4 +76,3 @@ export const getCbtThoughtReframing = tool({
     };
   },
 });
-

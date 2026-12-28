@@ -24,7 +24,8 @@ const FileSchema = z.object({
           "text/csv",
         ].includes(file.type),
       {
-        message: "File type should be an image (JPEG, PNG, WebP, GIF), PDF, text, or CSV",
+        message:
+          "File type should be an image (JPEG, PNG, WebP, GIF), PDF, text, or CSV",
       }
     ),
 });

@@ -1,6 +1,9 @@
 import { tool } from "ai";
 import { z } from "zod";
-import { CONDITION_GUIDES, queryMentalHealthKnowledge } from "../knowledge-base";
+import {
+  CONDITION_GUIDES,
+  queryMentalHealthKnowledge,
+} from "../knowledge-base";
 
 export const findMentalHealthResources = tool({
   description:
@@ -8,9 +11,11 @@ export const findMentalHealthResources = tool({
   inputSchema: z.object({
     topic: z
       .string()
-      .describe("The mental health topic or condition (e.g. 'anxiety', 'depression', 'burnout', 'grief', 'therapy')"),
+      .describe(
+        "The mental health topic or condition (e.g. 'anxiety', 'depression', 'burnout', 'grief', 'therapy')"
+      ),
   }),
-  execute: async ({ topic }) => {
+  execute: ({ topic }) => {
     const results = queryMentalHealthKnowledge(topic, "conditions");
     const matched =
       results.conditions && results.conditions.length > 0
@@ -28,25 +33,28 @@ export const findMentalHealthResources = tool({
         {
           name: "Psychology Today Therapist Directory",
           url: "https://www.psychologytoday.com/us/therapists",
-          description: "Global directory to find licensed therapists, psychologists, and support groups filtered by insurance and specialty.",
+          description:
+            "Global directory to find licensed therapists, psychologists, and support groups filtered by insurance and specialty.",
         },
         {
           name: "Open Path Psychotherapy Collective",
           url: "https://openpathcollective.org",
-          description: "Affordable, in-office and online psychotherapy between $30 and $70 per session.",
+          description:
+            "Affordable, in-office and online psychotherapy between $30 and $70 per session.",
         },
         {
           name: "7 Cups of Tea (Free Online Peer Support)",
           url: "https://www.7cups.com",
-          description: "Free 24/7 online chat with caring listeners and online therapy options.",
+          description:
+            "Free 24/7 online chat with caring listeners and online therapy options.",
         },
         {
           name: "NAMI (National Alliance on Mental Illness)",
           url: "https://www.nami.org",
-          description: "Educational programs, support groups, and mental health advocacy resources.",
+          description:
+            "Educational programs, support groups, and mental health advocacy resources.",
         },
       ],
     };
   },
 });
-

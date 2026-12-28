@@ -1,15 +1,20 @@
 "use client";
 
-import { AlertCircle, Globe, MessageSquare, PhoneCall, ShieldAlert } from "lucide-react";
-import React from "react";
+import {
+  AlertCircle,
+  Globe,
+  MessageSquare,
+  PhoneCall,
+  ShieldAlert,
+} from "lucide-react";
 import type { EmergencyHotline } from "@/lib/ai/knowledge-base";
 import { Button } from "./ui/button";
 
-interface EmergencyHotlineCardProps {
+type EmergencyHotlineCardProps = {
   hotlines: EmergencyHotline[];
   country?: string;
   isEmergency?: boolean;
-}
+};
 
 export function EmergencyHotlineCard({
   hotlines,
@@ -34,7 +39,7 @@ export function EmergencyHotlineCard({
       >
         <ShieldAlert className="size-5 shrink-0 animate-pulse" />
         <div>
-          <h4 className="font-bold text-sm tracking-wide uppercase">
+          <h4 className="font-bold text-sm uppercase tracking-wide">
             24/7 Emergency & Crisis Support Directory ({country})
           </h4>
           <p className="text-white/90 text-xs">
@@ -86,7 +91,9 @@ export function EmergencyHotlineCard({
                   className="h-8 gap-1.5 bg-rose-600 font-semibold text-white text-xs hover:bg-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600"
                   size="sm"
                 >
-                  <a href={`tel:${hotline.phoneNumber.replace(/[^0-9+]/g, "")}`}>
+                  <a
+                    href={`tel:${hotline.phoneNumber.replace(/[^0-9+]/g, "")}`}
+                  >
                     <PhoneCall className="size-3.5" />
                     Call {hotline.phoneNumber}
                   </a>
@@ -106,8 +113,8 @@ export function EmergencyHotlineCard({
                     }`}
                   >
                     <MessageSquare className="size-3.5 text-orange-500" />
-                    Text {hotline.smsKeyword ? `"${hotline.smsKeyword}"` : ""} to{" "}
-                    {hotline.smsNumber}
+                    Text {hotline.smsKeyword ? `"${hotline.smsKeyword}"` : ""}{" "}
+                    to {hotline.smsNumber}
                   </a>
                 </Button>
               )}
@@ -135,13 +142,14 @@ export function EmergencyHotlineCard({
       </div>
 
       {/* Safety Notice Footer */}
-      <div className="flex items-center gap-2 border-t border-border/40 bg-muted/40 px-5 py-2.5 text-muted-foreground text-xs">
+      <div className="flex items-center gap-2 border-border/40 border-t bg-muted/40 px-5 py-2.5 text-muted-foreground text-xs">
         <AlertCircle className="size-3.5 shrink-0 text-amber-500" />
         <span>
-          If you or someone you know is in immediate life-threatening danger, please dial your local emergency services (e.g. 911, 999, 112) or go to the nearest emergency room.
+          If you or someone you know is in immediate life-threatening danger,
+          please dial your local emergency services (e.g. 911, 999, 112) or go
+          to the nearest emergency room.
         </span>
       </div>
     </div>
   );
 }
-
